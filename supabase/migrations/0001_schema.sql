@@ -158,3 +158,9 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.proposta_publica(uuid) from public;
 grant execute on function public.proposta_publica(uuid) to anon, authenticated;
+
+-- ---------- Permissões de API (o RLS acima decide as linhas) ----------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+revoke all on all tables in schema public from anon;
+grant usage, select on all sequences in schema public to authenticated;
