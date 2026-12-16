@@ -1,3 +1,4 @@
+export const metadata = { title: "Configuração" };
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { usuarioAtual } from "@/lib/dados";
