@@ -10,7 +10,7 @@ Cotar uma proteção leva 6 passos e uns 2 minutos: **cliente → veículo → p
 
 Use o e-mail e a senha que você recebeu. **Vendedor** cota e acompanha as próprias negociações. **Administrador** faz o mesmo, vê todas as negociações e edita as tabelas em *Configuração*.
 
-<img src="img/01-login.png" width="320" alt="Tela de login">
+![Tela de login](img/01-login.png)
 
 ## 2. Início: o resumo do dia
 
