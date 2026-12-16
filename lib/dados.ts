@@ -1,10 +1,11 @@
 import "server-only";
 import { supabaseServer } from "./supabase/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Dados, ListaVeiculos } from "./engine/types";
 
 /** Monta o objeto de dados do motor a partir do banco (mesmo formato do dados.json). */
-export async function carregarDados() {
-  const sb = await supabaseServer();
+export async function carregarDados(cliente?: SupabaseClient) {
+  const sb = cliente ?? (await supabaseServer());
   const q = async (t: string, ordem = "id") => {
     const { data, error } = await sb.from(t).select("*").order(ordem);
     if (error) throw new Error(`${t}: ${error.message}`);

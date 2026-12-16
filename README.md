@@ -2,7 +2,7 @@
 
 Sistema de **proteção veicular** em que o vendedor cadastra o cliente e o veículo, cota os planos com as tabelas de preço reais e envia uma proposta com a marca **Farolux Proteção Veicular** (marca fictícia criada para o teste).
 
-**App publicado:** https://motor-de-cotacoes.vercel.app · **Manual de como cotar:** [docs/MANUAL.md](docs/MANUAL.md) · **Testes realizados:** [docs/TESTES.md](docs/TESTES.md)
+**App publicado:** https://motor-de-cotacoes.vercel.app · **Manual de como cotar:** [docs/MANUAL.md](docs/MANUAL.md) · **Testes realizados:** [docs/TESTES.md](docs/TESTES.md) · **API:** [docs/API.md](docs/API.md)
 
 **Stack:** Next.js 15 (App Router) · TypeScript · Supabase (Postgres, Auth, RLS) · Tailwind CSS 4 · Vitest.
 

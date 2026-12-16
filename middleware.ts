@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLICAS = ["/login", "/p/"];
+const PUBLICAS = ["/login", "/p/", "/api/"]; // /api responde 401 sozinha, em JSON
 
 export async function middleware(req: NextRequest) {
   let res = NextResponse.next({ request: req });
