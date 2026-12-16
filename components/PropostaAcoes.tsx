@@ -8,7 +8,7 @@ export function PropostaAcoes({ negId, numero, token, celular, cliente, vendedor
   const copiar = async () => { await navigator.clipboard.writeText(link()); setCopiado(true); setTimeout(() => setCopiado(false), 2000); };
   const whatsapp = async () => {
     const primeiro = cliente.split(" ")[0];
-    const texto = `Olá, ${primeiro}! Aqui é ${vendedor}, da Faro Proteção Veicular. Segue a sua proposta nº ${String(numero).padStart(6, "0")}: ${link()}`;
+    const texto = `Olá, ${primeiro}! Aqui é ${vendedor}, da Farolux Proteção Veicular. Segue a sua proposta nº ${String(numero).padStart(6, "0")}: ${link()}`;
     window.open(`https://wa.me/55${celular}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
     await registrarEnvio(negId, numero);
   };

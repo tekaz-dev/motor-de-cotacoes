@@ -44,7 +44,7 @@ export function PlanoEditor({ plano, regionais, servicos, adicionais }: { plano?
             <ul className="space-y-1.5">
               {c.servicos.map((s, i) => (
                 <li key={s.servico} className="flex items-center gap-2 rounded-lg border border-linha p-2">
-                  <div className="flex flex-col"><button type="button" onClick={() => mover(i, -1)} className="text-xs px-1 hover:bg-papel rounded cursor-pointer" aria-label="Subir">▲</button><button type="button" onClick={() => mover(i, 1)} className="text-xs px-1 hover:bg-papel rounded cursor-pointer" aria-label="Descer">▼</button></div>
+                  <div className="flex flex-col"><button type="button" onClick={() => mover(i, -1)} className="text-xs px-1 hover:bg-tinta/5 rounded cursor-pointer" aria-label="Subir">▲</button><button type="button" onClick={() => mover(i, 1)} className="text-xs px-1 hover:bg-tinta/5 rounded cursor-pointer" aria-label="Descer">▼</button></div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold truncate">{nomeServ[s.servico] ?? s.servico}</p>
                     <input aria-label="Detalhe" placeholder="Detalhe (opcional), ex.: 500km de ida e 500km de volta" className="campo-sm h-8 mt-1" value={s.detalhe ?? ""} onChange={e => set({ ...c, servicos: c.servicos.map((x, j) => j === i ? { servico: x.servico, ...(e.target.value ? { detalhe: e.target.value } : {}) } : x) })} />

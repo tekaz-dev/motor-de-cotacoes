@@ -7,14 +7,14 @@ export default function Login() {
   const [estado, acao, pendente] = useActionState(entrar, null);
   return (
     <main className="min-h-dvh grid lg:grid-cols-2">
-      <section className="hidden lg:flex flex-col justify-between bg-tinta text-papel p-12 relative overflow-hidden">
-        <Logo claro />
-        <div className="absolute -right-24 top-24 h-[520px] w-[520px] rotate-[-18deg] bg-gradient-to-r from-farol/40 to-transparent [clip-path:polygon(0_45%,100%_0,100%_100%)]" />
+      <section className="hidden lg:flex flex-col justify-between bg-noite border-r border-linha p-12 relative overflow-hidden">
+        <div className="relative z-10"><Logo /></div>
+        <div aria-hidden className="pointer-events-none absolute left-[78px] top-[50px] h-[420px] w-[900px] bg-gradient-to-r from-farol/30 via-farol/8 to-transparent [clip-path:polygon(0_2%,100%_0,100%_55%,0_5%)]" />
         <div className="relative max-w-md">
-          <h1 className="text-4xl font-extrabold leading-tight">Do primeiro contato à proposta, sem sair do fluxo.</h1>
-          <p className="mt-4 text-papel/70">Cadastre o cliente, cote com a tabela vigente e envie a proposta pelo WhatsApp em poucos minutos.</p>
+          <h1 className="text-4xl font-extrabold leading-tight text-tinta">Do primeiro contato à proposta, sem sair do fluxo.</h1>
+          <p className="mt-4 text-tinta/65">Cadastre o cliente, cote com a tabela vigente e envie a proposta pelo WhatsApp em poucos minutos.</p>
         </div>
-        <p className="relative text-xs text-papel/40">Faro Proteção Veicular · motor de cotações</p>
+        <p className="relative text-xs text-tinta/40">Farolux Proteção Veicular · motor de cotações</p>
       </section>
       <section className="flex items-center justify-center p-6">
         <form action={acao} className="w-full max-w-sm space-y-5">

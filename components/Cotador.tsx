@@ -110,7 +110,7 @@ export function Cotador({ negId, admin, hoje, bases, baseAtual, nomeCategoria }:
                 <article key={p.plano} className={`card p-5 flex flex-col ${sel ? "ring-2 ring-farol border-farol" : ""}`}>
                   <div className="flex items-start justify-between gap-2">
                     <div><h3 className="text-lg font-extrabold">{p.nome}</h3><p className="text-sm text-tinta/60">{p.descricao}</p></div>
-                    {sel && <span className="chip bg-farol text-tinta">Escolhido</span>}
+                    {sel && <span className="chip bg-farol text-noite">Escolhido</span>}
                   </div>
                   <div className="mt-4">
                     {p.mensalidade_final_centavos !== p.mensalidade_original_centavos && <p className="text-xs text-tinta/50 num">tabela {brl(p.mensalidade_original_centavos)}{p.adicionais_centavos ? ` + adicionais ${brl(p.adicionais_centavos)}` : ""}{p.cupom_pct ? ` − ${p.cupom_pct}%` : ""}</p>}

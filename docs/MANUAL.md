@@ -1,4 +1,4 @@
-# Manual: como cotar na Faro
+# Manual: como cotar na Farolux
 
 **App:** https://motor-de-cotacoes.vercel.app
 

@@ -24,7 +24,7 @@ export function Nav({ admin, mobile = false }: { admin: boolean; mobile?: boolea
   ];
   if (mobile)
     return (
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-linha grid pb-[env(safe-area-inset-bottom)]" style={{ gridTemplateColumns: `repeat(${itens.length},1fr)` }}>
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-noite/95 backdrop-blur border-t border-linha grid pb-[env(safe-area-inset-bottom)]" style={{ gridTemplateColumns: `repeat(${itens.length},1fr)` }}>
         {itens.map(i => (
           <Link key={i.href} href={i.href} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${i.ativo ? "text-tinta" : "text-tinta/45"}`}>
             <span className={`grid place-items-center h-7 w-12 rounded-full ${i.ativo ? "bg-farol-claro" : ""}`}><Icone nome={i.icone} /></span>{i.nome === "Configuração" ? "Config." : i.nome}
@@ -35,7 +35,7 @@ export function Nav({ admin, mobile = false }: { admin: boolean; mobile?: boolea
   return (
     <nav className="space-y-1">
       {itens.map(i => (
-        <Link key={i.href} href={i.href} className={`flex items-center gap-3 rounded-xl px-3 h-10 text-sm font-semibold transition ${i.ativo ? "bg-white/10 text-white" : "text-papel/65 hover:text-white hover:bg-white/5"}`}>
+        <Link key={i.href} href={i.href} className={`flex items-center gap-3 rounded-xl px-3 h-10 text-sm font-semibold transition ${i.ativo ? "bg-tinta/10 text-tinta" : "text-tinta/60 hover:text-tinta hover:bg-tinta/5"}`}>
           <Icone nome={i.icone} className={`h-5 w-5 ${i.ativo ? "text-farol" : ""}`} />{i.nome}
         </Link>
       ))}

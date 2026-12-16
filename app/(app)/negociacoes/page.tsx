@@ -4,7 +4,7 @@ import { MoverRapido } from "@/components/MoverRapido";
 import { brl, dataHoraBR, ETAPAS, NOME_UF } from "@/lib/format";
 
 export const metadata = { title: "Funil" };
-const TOPO: Record<string, string> = { novo_lead: "bg-tinta/30", cotacao: "bg-farol", em_negociacao: "bg-[#3B6FE0]", venda: "bg-mar", perdida: "bg-alerta" };
+const TOPO: Record<string, string> = { novo_lead: "bg-tinta/30", cotacao: "bg-farol", em_negociacao: "bg-azul", venda: "bg-mar", perdida: "bg-alerta" };
 
 export default async function Funil({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
@@ -26,7 +26,7 @@ export default async function Funil({ searchParams }: { searchParams: Promise<{ 
         {ETAPAS.map(e => {
           const lista = (negs ?? []).filter(n => n.etapa === e.id);
           return (
-            <section key={e.id} className="snap-start shrink-0 w-[82vw] sm:w-72 rounded-2xl bg-white/60 border border-linha">
+            <section key={e.id} className="snap-start shrink-0 w-[82vw] sm:w-72 rounded-2xl bg-noite/60 border border-linha">
               <header className="p-3 border-b border-linha">
                 <div className={`h-1 w-8 rounded-full mb-2 ${TOPO[e.id]}`} />
                 <p className="font-bold text-sm flex justify-between">{e.nome}<span className="text-tinta/45">{lista.length}</span></p>

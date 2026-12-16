@@ -10,16 +10,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const admin = u.papel === "admin";
   return (
     <div className="min-h-dvh lg:pl-64">
-      <aside className="hidden lg:flex fixed inset-y-0 left-0 w-64 flex-col bg-tinta p-5">
-        <div className="mb-8"><Logo claro /></div>
+      <aside className="hidden lg:flex fixed inset-y-0 left-0 w-64 flex-col bg-noite border-r border-linha p-5">
+        <div className="mb-8"><Logo /></div>
         <Nav admin={admin} />
-        <div className="mt-auto rounded-xl bg-white/5 p-3">
-          <p className="text-sm font-semibold text-white truncate">{u.nome}</p>
-          <p className="text-xs text-papel/50">{admin ? "Administrador" : "Vendedor"}</p>
+        <div className="mt-auto rounded-xl bg-cartao border border-linha p-3">
+          <p className="text-sm font-semibold text-tinta truncate">{u.nome}</p>
+          <p className="text-xs text-tinta/50">{admin ? "Administrador" : "Vendedor"}</p>
           <form action={sair}><button className="mt-2 text-xs font-semibold text-farol hover:underline cursor-pointer">Sair</button></form>
         </div>
       </aside>
-      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-white/90 backdrop-blur border-b border-linha px-4 h-14">
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-noite/90 backdrop-blur border-b border-linha px-4 h-14">
         <Logo sub={false} />
         <form action={sair}><button className="btn-ghost btn-sm">Sair</button></form>
       </header>

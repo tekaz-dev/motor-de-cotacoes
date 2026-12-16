@@ -8,7 +8,7 @@ import { EtapaControl } from "@/components/EtapaControl";
 import { brl, celularBR, dataBR, dataHoraBR, hojeSP, NOME_TIPO, NOME_UF, nomeEtapa } from "@/lib/format";
 
 export const metadata = { title: "Negociação" };
-const COR_ETAPA: Record<string, string> = { novo_lead: "bg-tinta/10", cotacao: "bg-farol-claro", em_negociacao: "bg-[#E4ECFB] text-[#1D4ED8]", venda: "bg-mar-claro text-mar", perdida: "bg-alerta-claro text-alerta" };
+const COR_ETAPA: Record<string, string> = { novo_lead: "bg-tinta/10", cotacao: "bg-farol-claro text-farol", em_negociacao: "bg-azul-claro text-azul", venda: "bg-mar-claro text-mar", perdida: "bg-alerta-claro text-alerta" };
 
 export default async function Negociacao({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

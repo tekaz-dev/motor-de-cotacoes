@@ -90,7 +90,7 @@ export function NegociacaoForm({ acao, inicial = {}, bases, baseAtual, textoBota
           <div><span className="rotulo">Tipo</span>
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-papel p-1 border border-linha">
               {[["carro", "Carro"], ["moto", "Moto"], ["caminhao", "Caminhão"]].map(([v, n]) => (
-                <button type="button" key={v} onClick={() => setTipo(v)} className={`h-9 rounded-lg text-sm font-semibold cursor-pointer ${tipo === v ? "bg-white shadow-sm" : "text-tinta/55"}`}>{n}</button>
+                <button type="button" key={v} onClick={() => setTipo(v)} className={`h-9 rounded-lg text-sm font-semibold cursor-pointer ${tipo === v ? "bg-cartao shadow-sm" : "text-tinta/55"}`}>{n}</button>
               ))}
             </div><input type="hidden" name="tipo" value={tipo} /><Erro k="tipo" /></div>
           <div><label className="rotulo" htmlFor="placa">Placa <span className="font-normal text-tinta/45">(opcional)</span></label>

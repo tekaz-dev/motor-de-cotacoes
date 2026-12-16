@@ -47,7 +47,7 @@ export default async function Inicio() {
             {ETAPAS.map((e, i) => (
               <Link href="/negociacoes" key={e.id} className="grid grid-cols-[120px_1fr_32px] items-center gap-3 text-sm group">
                 <span className="text-tinta/70 group-hover:text-tinta">{e.nome}</span>
-                <span className="h-2.5 rounded-full bg-papel overflow-hidden"><span className="block h-full rounded-full bg-tinta" style={{ width: `${(porEtapa[i] / total) * 100}%`, background: e.id === "venda" ? "#0F766E" : e.id === "perdida" ? "#B42318" : undefined }} /></span>
+                <span className="h-2.5 rounded-full bg-papel overflow-hidden"><span className="block h-full rounded-full bg-tinta" style={{ width: `${(porEtapa[i] / total) * 100}%`, background: e.id === "venda" ? "var(--color-mar)" : e.id === "perdida" ? "var(--color-alerta)" : undefined }} /></span>
                 <span className="text-right font-semibold num">{porEtapa[i]}</span>
               </Link>
             ))}

@@ -1,32 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --color-tinta: #0F1B2D;
-  --color-tinta-2: #24344B;
-  --color-farol: #F2A71B;
-  --color-farol-claro: #FDF1D8;
-  --color-papel: #FAF7F2;
-  --color-linha: #E6E0D6;
-  --color-mar: #0F766E;
-  --color-mar-claro: #DDF2EF;
-  --color-alerta: #B42318;
-  --color-alerta-claro: #FDECEA;
+  --color-noite: #04080F;
+  --color-papel: #070C16;
+  --color-cartao: #0E1625;
+  --color-tinta: #E6ECF5;
+  --color-tinta-2: #C7D1E0;
+  --color-linha: #1D2940;
+  --color-farol: #F7B538;
+  --color-farol-claro: #2A2210;
+  --color-mar: #3DD6B5;
+  --color-mar-claro: #0D2A26;
+  --color-alerta: #FF7B6E;
+  --color-alerta-claro: #2D1517;
+  --color-azul: #8FB0FF;
+  --color-azul-claro: #14213D;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-html { -webkit-text-size-adjust: 100%; }
+/* Impressão / Salvar em PDF: a proposta sai clara, como um documento. */
+@media print {
+  :root {
+    --color-noite: #FFFFFF; --color-papel: #FFFFFF; --color-cartao: #FFFFFF; --color-tinta: #0F1B2D; --color-tinta-2: #24344B;
+    --color-linha: #E6E0D6; --color-farol-claro: #FDF1D8; --color-mar: #0F766E; --color-mar-claro: #DDF2EF;
+    --color-alerta: #B42318; --color-alerta-claro: #FDECEA;
+  }
+  .so-tela { display: none !important; }
+}
+
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
 body { @apply bg-papel text-tinta antialiased; }
 .num { font-variant-numeric: tabular-nums; }
 
-@utility card { @apply rounded-2xl border border-linha bg-white; }
+@utility card { @apply rounded-2xl border border-linha bg-cartao; }
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 h-11 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer; }
-@utility btn-primario { @apply btn bg-tinta text-white hover:bg-tinta-2; }
-@utility btn-farol { @apply btn bg-farol text-tinta hover:brightness-95; }
-@utility btn-sec { @apply btn border border-linha bg-white hover:bg-papel; }
-@utility btn-ghost { @apply btn hover:bg-black/5; }
+@utility btn-primario { @apply btn bg-tinta text-noite hover:bg-tinta-2; }
+@utility btn-farol { @apply btn bg-tinta text-noite hover:bg-tinta-2; }
+@utility btn-sec { @apply btn border border-linha bg-cartao hover:bg-tinta/5; }
+@utility btn-ghost { @apply btn hover:bg-tinta/5; }
 @utility btn-sm { @apply h-9 px-3 text-[13px] rounded-lg; }
 @utility rotulo { @apply block text-[13px] font-semibold text-tinta/80 mb-1.5; }
-@utility campo { @apply w-full h-11 rounded-xl border border-linha bg-white px-3 text-[15px] outline-none transition focus:border-tinta focus:ring-4 focus:ring-farol/25 placeholder:text-tinta/35; }
+@utility campo { @apply w-full h-11 rounded-xl border border-linha bg-cartao px-3 text-[15px] outline-none transition focus:border-farol/70 focus:ring-4 focus:ring-farol/15 placeholder:text-tinta/35; }
 @utility campo-sm { @apply campo h-9 rounded-lg text-sm px-2; }
 @utility titulo { @apply text-2xl font-extrabold tracking-tight; }
 @utility subtitulo { @apply text-sm text-tinta/60; }

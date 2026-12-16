@@ -1,6 +1,6 @@
-# Faro · Motor de cotações
+# Farolux · Motor de cotações
 
-Sistema de **proteção veicular** em que o vendedor cadastra o cliente e o veículo, cota os planos com as tabelas de preço reais e envia uma proposta com a marca **Faro Proteção Veicular** (marca fictícia criada para o teste).
+Sistema de **proteção veicular** em que o vendedor cadastra o cliente e o veículo, cota os planos com as tabelas de preço reais e envia uma proposta com a marca **Farolux Proteção Veicular** (marca fictícia criada para o teste).
 
 **App publicado:** https://motor-de-cotacoes.vercel.app · **Manual de como cotar:** [docs/MANUAL.md](docs/MANUAL.md)
 

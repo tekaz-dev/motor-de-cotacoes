@@ -15,7 +15,7 @@ export default async function Regionais() {
       </div>
       <p className="rotulo">Estados</p>
       <div className="flex flex-wrap gap-1.5 mb-3">
-        {UFS.map(u => <label key={u} className="cursor-pointer"><input type="checkbox" name="ufs" value={u} defaultChecked={r?.ufs.includes(u)} className="peer sr-only" /><span className="chip border border-linha peer-checked:bg-tinta peer-checked:text-white peer-checked:border-tinta">{u}</span></label>)}
+        {UFS.map(u => <label key={u} className="cursor-pointer"><input type="checkbox" name="ufs" value={u} defaultChecked={r?.ufs.includes(u)} className="peer sr-only" /><span className="chip border border-linha peer-checked:bg-tinta peer-checked:text-noite peer-checked:border-tinta">{u}</span></label>)}
       </div>
     </SaveForm>
   );
