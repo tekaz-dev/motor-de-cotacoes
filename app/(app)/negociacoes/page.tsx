@@ -16,22 +16,29 @@ export default async function Funil({ searchParams }: { searchParams: Promise<{ 
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
-        <div><h1 className="titulo">Funil</h1><p className="subtitulo">Cada card é uma negociação. Use as setas para mover de etapa.</p></div>
+        <div><h1 className="titulo">Funil</h1><p className="subtitulo">Cada card é uma negociação. Use as setas para mover de etapa<span className="sm:hidden"> e deslize para o lado para ver as outras</span>.</p></div>
         <div className="flex gap-2 w-full sm:w-auto">
-          <form className="flex-1 sm:w-64"><input name="q" defaultValue={q} placeholder="Buscar cliente, modelo, placa…" className="campo h-10" /></form>
-          <Link href="/negociacoes/nova" className="btn-farol h-10">+ Nova</Link>
+          <form className="flex-1 sm:w-64" role="search"><input name="q" type="search" enterKeyHint="search" defaultValue={q} placeholder="Buscar cliente, modelo, placa…" className="campo h-11 sm:h-10" /></form>
+          <Link href="/negociacoes/nova" className="btn-farol h-11 sm:h-10">+ Nova</Link>
         </div>
       </div>
-      <div className="-mx-4 px-4 lg:mx-0 lg:px-0 flex gap-3 overflow-x-auto snap-x pb-4">
+      <nav aria-label="Etapas" className="sm:hidden -mx-4 px-4 mb-3 flex gap-2 overflow-x-auto no-scrollbar">
+        {ETAPAS.map(e => (
+          <a key={e.id} href={`#etapa-${e.id}`} className="shrink-0 inline-flex items-center gap-2 h-9 rounded-full border border-linha bg-cartao px-3 text-[13px] font-semibold">
+            <span className={`h-2 w-2 rounded-full ${TOPO[e.id]}`} />{e.nome}<span className="text-tinta/45 num">{(negs ?? []).filter(n => n.etapa === e.id).length}</span>
+          </a>
+        ))}
+      </nav>
+      <div className="-mx-4 px-4 lg:mx-0 lg:px-0 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-4 no-scrollbar sm:[scrollbar-width:auto]">
         {ETAPAS.map(e => {
           const lista = (negs ?? []).filter(n => n.etapa === e.id);
           return (
-            <section key={e.id} className="snap-start shrink-0 w-[82vw] sm:w-72 rounded-2xl bg-noite/60 border border-linha">
+            <section key={e.id} id={`etapa-${e.id}`} className="snap-start shrink-0 w-[86vw] sm:w-72 rounded-2xl bg-noite/60 border border-linha">
               <header className="p-3 border-b border-linha">
                 <div className={`h-1 w-8 rounded-full mb-2 ${TOPO[e.id]}`} />
                 <p className="font-bold text-sm flex justify-between">{e.nome}<span className="text-tinta/45">{lista.length}</span></p>
               </header>
-              <div className="p-2 space-y-2 min-h-24 max-h-[65vh] overflow-y-auto">
+              <div className="p-2 space-y-2 min-h-24 sm:max-h-[65vh] sm:overflow-y-auto">
                 {lista.map(n => (
                   <div key={n.id} className="card p-3 hover:border-tinta/30 transition">
                     <Link href={`/negociacoes/${n.id}`} className="block">
