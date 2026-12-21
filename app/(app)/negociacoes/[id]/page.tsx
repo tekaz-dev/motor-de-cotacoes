@@ -28,7 +28,7 @@ export default async function Negociacao({ params }: { params: Promise<{ id: str
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/negociacoes" className="text-sm font-semibold text-tinta/55 hover:text-tinta">← Funil</Link>
+        <Link href="/negociacoes" className="inline-flex items-center h-10 -my-2 text-sm font-semibold text-tinta/55 hover:text-tinta">← Funil</Link>
         <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-tinta/50">Negociação nº {String(n.numero).padStart(5, "0")}</p>
@@ -42,9 +42,9 @@ export default async function Negociacao({ params }: { params: Promise<{ id: str
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="card p-5">
-          <div className="flex justify-between"><h2 className="text-xs font-bold uppercase tracking-wide text-tinta/50">Cliente</h2><Link href={`/negociacoes/${n.id}/editar`} className="text-sm font-semibold text-mar hover:underline">Editar dados</Link></div>
+          <div className="flex justify-between"><h2 className="text-xs font-bold uppercase tracking-wide text-tinta/50">Cliente</h2><Link href={`/negociacoes/${n.id}/editar`} className="inline-flex items-center h-10 -my-2.5 text-sm font-semibold text-mar hover:underline">Editar dados</Link></div>
           <p className="mt-2 font-semibold">{n.cliente_nome}</p>
-          <p className="text-sm text-tinta/70"><a className="hover:underline" href={`https://wa.me/55${n.cliente_celular}`} target="_blank">{celularBR(n.cliente_celular)}</a>{n.cliente_email && <> · {n.cliente_email}</>}</p>
+          <p className="text-sm text-tinta/70"><a className="inline-block py-1.5 hover:underline" href={`https://wa.me/55${n.cliente_celular}`} target="_blank">{celularBR(n.cliente_celular)}</a>{n.cliente_email && <> · {n.cliente_email}</>}</p>
         </div>
         <div className="card p-5">
           <h2 className="text-xs font-bold uppercase tracking-wide text-tinta/50">Veículo</h2>
