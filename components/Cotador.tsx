@@ -142,15 +142,15 @@ export function Cotador({ negId, admin, hoje, bases, baseAtual, nomeCategoria }:
             })}
           </div>
 
-          <div className="sticky bottom-20 lg:bottom-4 z-20 card shadow-lg p-3 sm:p-4 flex flex-wrap items-center gap-3">
+          <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:bottom-4 z-20 card shadow-lg shadow-black/40 p-3 sm:p-4 flex flex-wrap items-center gap-x-3 gap-y-2">
             <label className="text-sm font-semibold flex items-center gap-2">Cupom
               <select className="campo-sm w-24" value={aj.cupom_pct ?? ""} onChange={e => setAj(a => ({ ...a, cupom_pct: e.target.value ? Number(e.target.value) : null }))}>
                 <option value="">—</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option>
               </select></label>
-            <div className="flex-1 min-w-40 text-sm">
+            <div className="basis-full sm:basis-auto sm:flex-1 sm:min-w-40 text-[13px] sm:text-sm order-first sm:order-none truncate">
               {escolhido ? <><b>{escolhido.nome}</b> · <span className="num">{brl(escolhido.mensalidade_final_centavos)}/mês</span> · adesão <span className="num">{brl(escolhido.adesao_final_centavos)}</span></> : <span className="text-tinta/55">Escolha um plano para gerar a cotação</span>}
             </div>
-            <button onClick={gerar} disabled={!escolhido || gerando || calculando} className="btn-farol">{gerando ? "Gerando…" : "Gerar cotação"}</button>
+            <button onClick={gerar} disabled={!escolhido || gerando || calculando} className="btn-farol flex-1 sm:flex-none">{gerando ? "Gerando…" : "Gerar cotação"}</button>
           </div>
         </>
       )}
