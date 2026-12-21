@@ -30,7 +30,7 @@ export default async function Inicio() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div><p className="subtitulo">Olá, {u.nome.split(" ")[0]}</p><h1 className="titulo">Resumo do dia</h1></div>
-        <Link href="/negociacoes/nova" className="btn-farol">+ Nova negociação</Link>
+        <Link href="/negociacoes/nova" className="btn-farol w-full sm:w-auto">+ Nova negociação</Link>
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {cards.map(c => (

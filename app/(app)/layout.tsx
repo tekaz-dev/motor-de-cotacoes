@@ -19,7 +19,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <form action={sair}><button className="mt-2 text-xs font-semibold text-farol hover:underline cursor-pointer">Sair</button></form>
         </div>
       </aside>
-      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-noite/90 backdrop-blur border-b border-linha px-4 h-14">
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-noite/90 backdrop-blur border-b border-linha px-4 h-14 pt-[env(safe-area-inset-top)] box-content">
         <Logo sub={false} />
         <form action={sair}><button className="btn-ghost btn-sm">Sair</button></form>
       </header>
